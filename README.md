@@ -22,10 +22,21 @@ A SQL model that predicts College Football Playoff games using 2026 FBS regular-
 ![Query and results](prediction_query_results.png)
 
 ## Tools
-SQL (SQLite), DB Browser for SQLite, CollegeFootballData.com
+
+SQL (SQLite), DB Browser for SQLite, CollegeFootballData.com, Canva (bracket graphic)
 
 ## Files
-- `cfp_queries.sql`: all queries, commented step by step
-- `cfp_bracket.db`: the SQLite database
+
+| File | What it does |
+|---|---|
+| `01_explore_data.sql` | Explores the games table and filters to FBS vs. FBS games |
+| `02_team_games.sql` | Splits each game into one row per team |
+| `03_team_stats.sql` | Wins, points per game, and average scoring margin |
+| `04_team_sos.sql` | Strength of schedule (average opponent margin) |
+| `05_team_ratings.sql` | Rating = average margin + strength of schedule (138 teams) |
+| `06_bracket.sql` | The 12-team bracket with official seeds |
+| `07_first_round_predictions.sql` | Predicts each first-round game, margin, and upsets |
+| `cfp_queries.sql` | All queries in one file, in order |
+| `cfp_bracket.db` | The SQLite database (open in DB Browser for SQLite) |
 
 I'll update the predictions after each round.
