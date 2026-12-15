@@ -25,7 +25,13 @@ A SQL model that predicts College Football Playoff games using 2026 FBS regular-
 
 ![Playoff team ratings](playoff_team_ratings.png)
 
-Indiana (15.5) is rated well above BYU (11.2), which is why the model picks the 9 seed on the road.
+**What the rating means:** each team's rating is its average scoring margin plus its strength of schedule. It works out to roughly how many points better the team is than an average FBS team. Georgia's 26.3 means Georgia would be expected to beat an average FBS team by about 26 points.
+
+**How it picks games:** the difference between two ratings is the expected margin on a neutral field, and the home team gets 2.5 more points. For example:
+
+- **Indiana (15.5) vs. BYU (11.2):** Indiana is 4.3 points better, which outweighs BYU's 2.5-point home edge, so the model picks the 9 seed on the road (+1.8).
+- **Tennessee (13.6) vs. Iowa (13.7):** the teams are almost even, so home field decides it and Tennessee is picked by 2.4.
+- **Utah** is a 2 seed but rated 6th (15.8), so the model sees them as weaker than their seed.
 
 ## Tools
 
