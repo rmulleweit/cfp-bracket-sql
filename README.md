@@ -1,6 +1,6 @@
 # 2026-27 College Football Playoff Predictions (SQL)
 
-A SQL model that predicts College Football Playoff games using 2026 FBS regular-season data. (I will update the predictions after each round)
+A SQL model that predicts College Football Playoff games using 2026 FBS regular-season data. (Updated after each round)
 
 ![Bracket](bracket.png)
 
