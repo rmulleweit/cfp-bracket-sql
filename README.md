@@ -2,7 +2,7 @@
 
 A SQL model that predicts College Football Playoff games using 2026 FBS regular-season data. (Updated after each round)
 
-![Bracket](bracket.png)
+![Bracket](bracket_graphic.png)
 
 ## How it works
 1. **team_games**: one row per team per game (FBS vs. FBS only)
@@ -19,7 +19,7 @@ A SQL model that predicts College Football Playoff games using 2026 FBS regular-
 | 10 Texas Tech at 7 Miami | Miami | 10.5 |
 | 9 Indiana at 8 BYU | Indiana | 1.8 (UPSET) |
 
-![Query and results](query_results.png)
+![Query and results](prediction_query_results.png)
 
 ## Tools
 SQL (SQLite), DB Browser for SQLite, CollegeFootballData.com
