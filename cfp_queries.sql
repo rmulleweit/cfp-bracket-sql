@@ -139,6 +139,9 @@ FROM team_ratings
 ORDER BY rating DESC
 LIMIT 25;
 
+-- Count how many teams were rated (138)
+SELECT COUNT(*) FROM team_ratings;
+
 
 -- -----------------------------------------------------
 -- 6. 2026-27 CFP bracket (official seeds)
@@ -174,9 +177,12 @@ SELECT hi.seed AS home_seed,
        hi.team AS home_team,
        lo.seed AS away_seed,
        lo.team AS away_team,
-       ROUND(rh.rating - rl.rating + 2.5, 1) AS predicted_margin,
+       ROUND(ABS(rh.rating - rl.rating + 2.5), 1) AS win_margin,
        CASE WHEN rh.rating - rl.rating + 2.5 > 0
-            THEN hi.team ELSE lo.team END AS predicted_winner
+            THEN hi.team ELSE lo.team END AS predicted_winner,
+       CASE WHEN rh.rating - rl.rating + 2.5 > 0
+            THEN ''
+            ELSE 'UPSET' END AS upset
 FROM bracket AS hi
 JOIN bracket AS lo
   ON hi.seed + lo.seed = 17
