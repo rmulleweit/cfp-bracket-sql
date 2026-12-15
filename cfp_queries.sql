@@ -190,3 +190,16 @@ JOIN team_ratings AS rh ON rh.team = hi.team
 JOIN team_ratings AS rl ON rl.team = lo.team
 WHERE hi.seed BETWEEN 5 AND 8
 ORDER BY hi.seed;
+
+
+-- -----------------------------------------------------
+-- 8. Ratings for the 12 playoff teams (used for the bar chart)
+-- -----------------------------------------------------
+
+SELECT b.seed,
+       b.team,
+       r.rating
+FROM bracket AS b
+JOIN team_ratings AS r
+  ON r.team = b.team
+ORDER BY r.rating DESC;
