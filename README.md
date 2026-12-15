@@ -42,6 +42,7 @@ SQL (SQLite), DB Browser for SQLite, CollegeFootballData.com, Canva (bracket gra
 | `05_team_ratings.sql` | Rating = average margin + strength of schedule (138 teams) |
 | `06_bracket.sql` | The 12-team bracket with official seeds |
 | `07_first_round_predictions.sql` | Predicts each first-round game, margin, and upsets |
+| `08_playoff_team_ratings.sql` | Ratings for the 12 playoff teams (used for the chart) |
 | `cfp_queries.sql` | All queries in one file, in order |
 | `cfp_bracket.db` | The SQLite database (open in DB Browser for SQLite) |
 
