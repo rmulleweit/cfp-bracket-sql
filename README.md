@@ -21,6 +21,12 @@ A SQL model that predicts College Football Playoff games using 2026 FBS regular-
 
 ![Query and results](prediction_query_results.png)
 
+### Playoff team ratings
+
+![Playoff team ratings](playoff_team_ratings.png)
+
+Indiana (15.5) is rated well above BYU (11.2), which is why the model picks the 9 seed on the road.
+
 ## Tools
 
 SQL (SQLite), DB Browser for SQLite, CollegeFootballData.com, Canva (bracket graphic)
