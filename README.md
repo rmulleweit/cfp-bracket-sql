@@ -33,6 +33,41 @@ A SQL model that predicts College Football Playoff games using 2026 FBS regular-
 - **Tennessee (13.6) vs. Iowa (13.7):** the teams are almost even, so home field decides it and Tennessee is picked by 2.4.
 - **Utah** is a 2 seed but rated 6th (15.8), so the model sees them as weaker than their seed.
 
+## How the predictions work
+
+Each game is predicted with one formula:
+
+**Predicted margin = home team rating − road team rating + 2.5**
+
+1. **Look up both ratings.** A rating is a team's average scoring margin plus its strength of schedule, so it estimates how many points better the team is than an average FBS team.
+2. **Subtract.** The difference between two ratings is how much one team should beat the other on a neutral field.
+3. **Add home field.** In the first round the higher seed hosts, so the home team gets +2.5 points, a common estimate of home-field advantage in college football.
+4. **Pick the winner.** If the result is positive, the home team is picked. If it's negative, the road team is picked and the game is marked as an UPSET.
+5. **Report the margin.** The absolute value of the result is the projected margin of victory, so it always shows how much the winner should win by.
+
+**Worked example: 9 Indiana at 8 BYU**
+- BYU (home): 11.2
+- Indiana (road): 15.5
+- 11.2 − 15.5 + 2.5 = **−1.8** → negative, so Indiana is picked by 1.8 (UPSET)
+
+**After the first round,** the quarterfinals, semifinals, and title game are played at neutral sites, so the 2.5 home-field points are dropped and the margin is just the rating difference.
+
+**What the margin means:** it's the average expected result, not an exact score. A pick under 3 points is close to a coin flip; a pick over 10 points is a confident one.
+
+**What the model doesn't include:** injuries, opt-outs, weather, coaching changes, or betting lines. It only knows what happened in regular-season games.
+
+## Why SQL instead of Python or R
+
+- **The data is already a table.** Game results are rows and columns, and the whole model is filtering, joining, and averaging those rows, which is exactly what SQL is built for.
+- **Each step is easy to check.** Building the model as a chain of views (`team_games` → `team_stats` → `team_sos` → `team_ratings`) means anyone can open any step and see exactly how a number was calculated.
+- **Anyone can rerun it.** The full project is one SQLite file plus the query files. Open `cfp_bracket.db` in DB Browser for SQLite and the results reproduce with no setup or packages.
+- **It's how teams store data.** Front offices keep game and player data in SQL databases, so querying and transforming data in SQL is a core skill for baseball and sports analytics roles.
+- **The math is simple on purpose.** The ratings only need averages and subtraction, so SQL handles everything without a statistics library.
+
+**Where Python or R would be better:** regression models, simulating the bracket thousands of times, or more advanced charts. Those are good next steps. I'd keep SQL for the data work and use Python or R for the modeling on top of it.
+
+**How Python or R could build on this:** the SQL handles all of the data work, so it could serve as the base for more advanced tools later, like simulating the bracket thousands of times to estimate each team's chances of winning the title.
+
 ## Tools
 
 SQL (SQLite), DB Browser for SQLite, CollegeFootballData.com, Canva (bracket graphic)
