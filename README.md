@@ -64,8 +64,6 @@ Each game is predicted with one formula:
 - **It's how teams store data.** Front offices keep game and player data in SQL databases, so querying and transforming data in SQL is a core skill for baseball and sports analytics roles.
 - **The math is simple on purpose.** The ratings only need averages and subtraction, so SQL handles everything without a statistics library.
 
-**Where Python or R would be better:** regression models, simulating the bracket thousands of times, or more advanced charts. Those are good next steps. I'd keep SQL for the data work and use Python or R for the modeling on top of it.
-
 **How Python or R could build on this:** the SQL handles all of the data work, so it could serve as the base for more advanced tools later, like simulating the bracket thousands of times to estimate each team's chances of winning the title.
 
 ## Tools
