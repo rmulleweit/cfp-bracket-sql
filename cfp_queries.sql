@@ -275,7 +275,10 @@ SELECT top.seed AS top_seed,
        ROUND(ABS(rt.rating - ro.rating), 1) AS win_margin,
        CASE WHEN rt.rating > ro.rating
             THEN top.team
-            ELSE ro.team END AS predicted_winner
+            ELSE ro.team END AS predicted_winner,
+       CASE WHEN rt.rating > ro.rating
+            THEN ''
+            ELSE 'UPSET' END AS upset
 FROM bracket AS top
 JOIN bracket AS host
   ON top.seed + host.seed = 9

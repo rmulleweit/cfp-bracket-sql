@@ -15,6 +15,8 @@ After the first round, the four playoff games were added to the data, so every r
 | 11 Iowa vs. 3 Notre Dame | Notre Dame | 10.2 |
 | 5 Texas vs. 4 Wake Forest | Wake Forest | 0.7 |
 
+![Quarterfinal query and results](quarterfinal_query_results.png)
+
 ## How it works
 1. **team_games**: one row per team per game (FBS vs. FBS only)
 2. **team_stats**: wins, points per game, and average scoring margin
