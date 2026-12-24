@@ -2,7 +2,18 @@
 
 A SQL model that predicts College Football Playoff games using 2026 FBS regular-season data. (Updated after each round)
 
-![Bracket](bracket_graphic.png)
+## Quarterfinal picks (neutral site)
+
+![Quarterfinal bracket](quarterfinal_bracket.png)
+
+After the first round, the four playoff games were added to the data, so every rating updated automatically through the chain of views. Quarterfinals are at neutral sites, so there is no home-field adjustment.
+
+| Matchup | Pick | Margin |
+|---|---|---|
+| 8 BYU vs. 1 Georgia | Georgia | 14.2 |
+| 7 Miami vs. 2 Utah | Miami | 5.1 (lower seed) |
+| 11 Iowa vs. 3 Notre Dame | Notre Dame | 10.2 |
+| 5 Texas vs. 4 Wake Forest | Wake Forest | 0.7 |
 
 ## How it works
 1. **team_games**: one row per team per game (FBS vs. FBS only)
@@ -21,17 +32,9 @@ A SQL model that predicts College Football Playoff games using 2026 FBS regular-
 
 The two misses were the two closest picks (under 3 points), which the model treats as near coin flips. Both confident picks (10+ points) were correct.
 
-## Quarterfinal picks (neutral site)
-After the first round, the four playoff games were added to the data, so every rating updated automatically through the chain of views. Quarterfinals are at neutral sites, so there is no home-field adjustment.
-
-| Matchup | Pick | Margin |
-|---|---|---|
-| 8 BYU vs. 1 Georgia | Georgia | 14.2 |
-| 7 Miami vs. 2 Utah | Miami | 5.1 (lower seed) |
-| 11 Iowa vs. 3 Notre Dame | Notre Dame | 10.2 |
-| 5 Texas vs. 4 Wake Forest | Wake Forest | 0.7 |
-
 ### First-round predictions
+![First-round bracket](bracket_graphic.png)
+
 ![Query and results](prediction_query_results.png)
 
 ### Playoff team ratings
