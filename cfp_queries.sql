@@ -203,3 +203,88 @@ FROM bracket AS b
 JOIN team_ratings AS r
   ON r.team = b.team
 ORDER BY r.rating DESC;
+
+-- -----------------------------------------------------
+-- 9. First-round results: how did the picks do?
+-- -----------------------------------------------------
+
+CREATE TABLE first_round_results (
+    home_team   TEXT,
+    home_points INTEGER,
+    away_team   TEXT,
+    away_points INTEGER
+);
+
+INSERT INTO first_round_results (home_team, home_points, away_team, away_points) VALUES
+    ('BYU', 31, 'Indiana', 21),
+    ('Tennessee', 24, 'Iowa', 25),
+    ('Texas', 44, 'Boise State', 18),
+    ('Miami', 35, 'Texas Tech', 33);
+
+-- Compare each prediction to what actually happened
+SELECT f.home_team,
+       f.away_team,
+       ROUND(rh.rating - ra.rating + 2.5, 1) AS predicted_margin,
+       f.home_points - f.away_points AS actual_margin,
+       CASE WHEN (rh.rating - ra.rating + 2.5 > 0) = (f.home_points > f.away_points)
+            THEN 'Correct' ELSE 'Miss' END AS result
+FROM first_round_results AS f
+JOIN team_ratings AS rh ON rh.team = f.home_team
+JOIN team_ratings AS ra ON ra.team = f.away_team;
+
+-- -----------------------------------------------------
+-- 10. Add first-round playoff games to the ratings
+--     Every view builds on games, so all ratings update automatically
+-- -----------------------------------------------------
+
+-- Clear any playoff games first so this step can be rerun safely
+DELETE FROM games WHERE SeasonType = 'postseason';
+
+INSERT INTO games (Season, Week, SeasonType, Completed, NeutralSite,
+                   HomeTeam, HomeClassification, HomePoints,
+                   AwayTeam, AwayClassification, AwayPoints)
+VALUES
+    (2026, 1, 'postseason', 'true', 'false', 'BYU', 'fbs', 31, 'Indiana', 'fbs', 21),
+    (2026, 1, 'postseason', 'true', 'false', 'Tennessee', 'fbs', 24, 'Iowa', 'fbs', 25),
+    (2026, 1, 'postseason', 'true', 'false', 'Texas', 'fbs', 44, 'Boise State', 'fbs', 18),
+    (2026, 1, 'postseason', 'true', 'false', 'Miami', 'fbs', 35, 'Texas Tech', 'fbs', 33);
+
+-- Check that exactly 4 playoff games were added
+SELECT COUNT(*) FROM games WHERE SeasonType = 'postseason';
+
+-- Updated ratings for the 8 teams still alive
+SELECT b.seed, b.team, r.rating
+FROM bracket AS b
+JOIN team_ratings AS r ON r.team = b.team
+WHERE b.team NOT IN (
+    SELECT CASE WHEN home_points > away_points THEN away_team ELSE home_team END
+    FROM first_round_results
+)
+ORDER BY r.rating DESC;
+
+-- -----------------------------------------------------
+-- 11. Quarterfinal predictions
+--     Neutral site (no home field)
+--     Top seeds play the first-round winner where seeds add up to 9
+-- -----------------------------------------------------
+
+SELECT top.seed AS top_seed,
+       top.team AS top_team,
+       CASE WHEN f.home_points > f.away_points
+            THEN f.home_team ELSE f.away_team END AS opponent,
+       ROUND(ABS(rt.rating - ro.rating), 1) AS win_margin,
+       CASE WHEN rt.rating > ro.rating
+            THEN top.team
+            ELSE ro.team END AS predicted_winner
+FROM bracket AS top
+JOIN bracket AS host
+  ON top.seed + host.seed = 9
+JOIN first_round_results AS f
+  ON f.home_team = host.team
+JOIN team_ratings AS rt
+  ON rt.team = top.team
+JOIN team_ratings AS ro
+  ON ro.team = CASE WHEN f.home_points > f.away_points
+                    THEN f.home_team ELSE f.away_team END
+WHERE top.seed BETWEEN 1 AND 4
+ORDER BY top.seed;

@@ -11,14 +11,27 @@ A SQL model that predicts College Football Playoff games using 2026 FBS regular-
 4. **team_ratings**: rating = average margin + strength of schedule
 5. **Prediction**: higher seed's rating - lower seed's rating + 2.5 (home field)
 
-## First-round picks
+## First-round results: 2 of 4 correct
+| Matchup | Pick | Predicted margin | Final | Result |
+|---|---|---|---|---|
+| 12 Boise State at 5 Texas | Texas | 10.7 | Texas 44, Boise State 18 | ✅ Correct |
+| 11 Iowa at 6 Tennessee | Tennessee | 2.4 | Iowa 25, Tennessee 24 | ❌ Miss |
+| 10 Texas Tech at 7 Miami | Miami | 10.5 | Miami 35, Texas Tech 33 (2OT) | ✅ Correct |
+| 9 Indiana at 8 BYU | Indiana | 1.8 (UPSET) | BYU 31, Indiana 21 | ❌ Miss |
+
+The two misses were the two closest picks (under 3 points), which the model treats as near coin flips. Both confident picks (10+ points) were correct.
+
+## Quarterfinal picks (neutral site)
+After the first round, the four playoff games were added to the data, so every rating updated automatically through the chain of views. Quarterfinals are at neutral sites, so there is no home-field adjustment.
+
 | Matchup | Pick | Margin |
 |---|---|---|
-| 12 Boise State at 5 Texas | Texas | 10.7 |
-| 11 Iowa at 6 Tennessee | Tennessee | 2.4 |
-| 10 Texas Tech at 7 Miami | Miami | 10.5 |
-| 9 Indiana at 8 BYU | Indiana | 1.8 (UPSET) |
+| 8 BYU vs. 1 Georgia | Georgia | 14.2 |
+| 7 Miami vs. 2 Utah | Miami | 5.1 (lower seed) |
+| 11 Iowa vs. 3 Notre Dame | Notre Dame | 10.2 |
+| 5 Texas vs. 4 Wake Forest | Wake Forest | 0.7 |
 
+### First-round predictions
 ![Query and results](prediction_query_results.png)
 
 ### Playoff team ratings
@@ -54,7 +67,7 @@ Each game is predicted with one formula:
 
 **What the margin means:** it's the average expected result, not an exact score. A pick under 3 points is close to a coin flip; a pick over 10 points is a confident one.
 
-**What the model doesn't include:** injuries, opt-outs, weather, coaching changes, or betting lines. It only knows what happened in regular-season games.
+**What the model doesn't include:** injuries, opt-outs, weather, coaching changes, or betting lines. It only knows game results: the regular season plus each completed playoff round.
 
 ## Why SQL instead of Python or R
 
@@ -82,6 +95,9 @@ SQL (SQLite), DB Browser for SQLite, CollegeFootballData.com, Canva (bracket gra
 | `06_bracket.sql` | The 12-team bracket with official seeds |
 | `07_first_round_predictions.sql` | Predicts each first-round game, margin, and upsets |
 | `08_playoff_team_ratings.sql` | Ratings for the 12 playoff teams (used for the chart) |
+| `09_first_round_results.sql` | Records first-round scores and checks each pick |
+| `10_add_first_round_games.sql` | Adds playoff games to the data so ratings update |
+| `11_quarterfinal_predictions.sql` | Predicts each quarterfinal at a neutral site |
 | `cfp_queries.sql` | All queries in one file, in order |
 | `cfp_bracket.db` | The SQLite database (open in DB Browser for SQLite) |
 
